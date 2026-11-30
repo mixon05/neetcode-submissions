@@ -1,0 +1,18 @@
+class Solution:
+    def maxProfit(self, prices: List[int]) -> int:
+        dp = defaultdict(lambda: [0] * len(prices))
+        def dfs(i, bought):
+            if i >= len(prices) - 1:
+                if bought:
+                    return prices[i]
+                return 0
+            if dp[bought][i]:
+                return dp[bought][i]
+            max_profit = 0
+            if bought:
+                max_profit = max(dfs(i + 1, True), dfs(i + 2, False) + prices[i])
+            else:
+                max_profit = max(dfs(i + 1, True) - prices[i], dfs(i + 1, False))
+            dp[bought][i] = max_profit
+            return max_profit
+        return dfs(0, False)
